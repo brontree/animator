@@ -427,7 +427,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   z-index: 5;
   margin: 0;
   padding: 16px;
+  display: flex;
   overflow: auto;
+  text-align: center;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px;
   line-height: 1.5;
@@ -439,6 +441,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 /* Leave room for the reveal button, which only overlays this pane while the
    code column is hidden. */
 .app.code-hidden .output { padding-top: 48px; }
+/* Message sits in the middle of the canvas; auto margins keep it scrollable
+   from the top when it's taller than the pane. */
+.output-text {
+  margin: auto;
+  max-width: 90%;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 
 /* Button that reveals the code column again when it is hidden. */
 .reveal-code {
